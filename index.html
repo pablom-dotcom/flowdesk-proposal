@@ -406,16 +406,20 @@ const paywallModal = document.getElementById('paywall-modal');
 let lastResult = null;
 let lastAnswers = null;
 
+function escHtml(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
 function renderResult(result) {
   const planEl = document.getElementById('out-plan');
   planEl.innerHTML = result.sections.map(s =>
-    `<div class="plan-section"><h4>${s.h}</h4><p>${s.t}</p></div>`
+    `<div class="plan-section"><h4>${escHtml(s.h)}</h4><p>${escHtml(s.t)}</p></div>`
   ).join('');
 
   const tbl = document.getElementById('out-forecast');
   let html = '<thead><tr><th>Deliverable</th><th>Timeline</th></tr></thead><tbody>';
   result.deliverables.forEach(r => {
-    html += `<tr><td>${r.item}</td><td>${r.timeline}</td></tr>`;
+    html += `<tr><td>${escHtml(r.item)}</td><td>${escHtml(r.timeline)}</td></tr>`;
   });
   html += '</tbody>';
   tbl.innerHTML = html;
