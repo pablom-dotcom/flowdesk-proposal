@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowDesk Proposal & Pitch AI — Client-Ready Proposals in Minutes</title>
+<meta name="description" content="Answer 6 quick questions about a gig and get a polished, client-ready freelance proposal — scope, approach, deliverables & timeline, pricing, and next steps — formatted, downloadable as PDF, ready in under a minute.">
+<style>
+  :root {
+    --bg:#0d0f14; --surface:#161920; --card:#1c2030; --border:#252a3a;
+    --accent:#00c2a8; --accent2:#7b6fff; --accent3:#ffb454;
+    --text:#e8ecf4; --muted:#8088a4; --green:#22c55e; --red:#ef4444;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,-apple-system,sans-serif; line-height:1.6; }
+  a { color:inherit; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  nav { border-bottom:1px solid var(--border); position:sticky; top:0; background:rgba(13,15,20,0.92); backdrop-filter:blur(8px); z-index:50; }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:17px; }
+  .logo-icon { width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-weight:900; color:#0d0f14; }
+  .logo span { color:var(--accent); }
+  .nav-links { display:flex; gap:28px; font-size:14px; color:var(--muted); }
+  .nav-links a:hover { color:var(--text); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:10px; font-weight:700; font-size:14px; padding:11px 22px; border:none; cursor:pointer; transition:transform .12s ease, opacity .12s ease; text-decoration:none; }
+  .btn:hover { transform:translateY(-1px); }
+  .btn-primary { background:linear-gradient(135deg,var(--accent),#00a48f); color:#06120f; }
+  .btn-ghost { background:var(--card); color:var(--text); border:1px solid var(--border); }
+  .btn-block { width:100%; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+
+  .hero { padding:80px 0 56px; text-align:center; }
+  .pill { display:inline-block; background:rgba(0,194,168,0.1); border:1px solid rgba(0,194,168,0.28); color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.4px; padding:6px 14px; border-radius:30px; margin-bottom:22px; }
+  h1 { font-size:44px; font-weight:900; letter-spacing:-1.4px; max-width:760px; margin:0 auto 18px; }
+  h1 em { font-style:normal; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p.sub { font-size:17px; color:var(--muted); max-width:580px; margin:0 auto 34px; }
+  .hero-ctas { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .hero-note { margin-top:16px; font-size:12px; color:var(--muted); }
+
+  .tool-section { padding:20px 0 72px; }
+  .tool-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:32px; max-width:760px; margin:0 auto; }
+  .tool-card h2 { font-size:20px; font-weight:800; margin-bottom:6px; }
+  .tool-card .hint { font-size:13px; color:var(--muted); margin-bottom:22px; }
+  .qfield { margin-bottom:16px; }
+  .qfield label { display:block; font-size:13px; font-weight:700; margin-bottom:7px; }
+  .qfield label .opt { color:var(--muted); font-weight:500; }
+  .qfield input, .qfield textarea, .qfield select {
+    width:100%; background:#11141b; border:1px solid var(--border); border-radius:10px;
+    padding:12px 14px; color:var(--text); font-size:14px; outline:none; font-family:inherit; resize:vertical;
+  }
+  .qfield input:focus, .qfield textarea:focus, .qfield select:focus { border-color:var(--accent); }
+  .qgrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .quota { margin-top:6px; font-size:12px; color:var(--muted); display:flex; align-items:center; gap:8px; }
+  .quota .dot { width:7px; height:7px; border-radius:50%; background:var(--accent); display:inline-block; }
+  .quota.low .dot { background:var(--accent3); }
+
+  .result { margin-top:28px; display:none; }
+  .result.show { display:block; animation:fadeIn .25s ease; }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+  .result-block { background:#11141b; border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-bottom:14px; }
+  .result-block .lbl { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--accent); margin-bottom:10px; }
+  .plan-section { margin-bottom:14px; }
+  .plan-section h4 { font-size:14px; font-weight:700; margin-bottom:5px; color:var(--text); }
+  .plan-section p { font-size:13.5px; color:#c4cade; line-height:1.7; }
+  table.forecast { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px; }
+  table.forecast th, table.forecast td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  table.forecast th { color:var(--muted); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.5px; }
+  table.forecast tbody tr:last-child td { border-bottom:none; }
+  .forecast-wrap { overflow-x:auto; }
+
+  .loading { display:none; align-items:center; gap:10px; font-size:13px; color:var(--muted); margin-top:20px; }
+  .loading.show { display:flex; }
+  .spinner { width:16px; height:16px; border-radius:50%; border:2px solid var(--border); border-top-color:var(--accent); animation:spin .7s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  .modal-bg { display:none; position:fixed; inset:0; background:rgba(8,10,14,0.72); z-index:200; align-items:center; justify-content:center; padding:20px; }
+  .modal-bg.show { display:flex; }
+  .modal { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:32px; max-width:420px; width:100%; text-align:center; }
+  .modal h3 { font-size:21px; font-weight:800; margin-bottom:10px; }
+  .modal p { font-size:13.5px; color:var(--muted); margin-bottom:22px; }
+  .modal .price { font-size:34px; font-weight:900; color:var(--accent); }
+  .modal .price span { font-size:14px; font-weight:600; color:var(--muted); }
+  .modal-close { background:none; border:none; color:var(--muted); font-size:13px; cursor:pointer; margin-top:14px; }
+
+  .section { padding:64px 0; border-top:1px solid var(--border); }
+  .section-label { font-size:11px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:1.6px; margin-bottom:8px; text-align:center; }
+  .section-title { font-size:28px; font-weight:800; letter-spacing:-0.6px; text-align:center; margin-bottom:40px; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .step { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px; }
+  .step .num { width:32px; height:32px; border-radius:9px; background:rgba(0,194,168,0.14); color:var(--accent); font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:14px; font-size:14px; }
+  .step h4 { font-size:15px; font-weight:700; margin-bottom:6px; }
+  .step p { font-size:13px; color:var(--muted); }
+
+  .pricing-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; max-width:640px; margin:0 auto; }
+  .price-card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:28px; }
+  .price-card.featured { border-color:var(--accent); background:rgba(0,194,168,0.06); position:relative; }
+  .price-card .badge { position:absolute; top:-12px; right:24px; background:var(--accent); color:#06120f; font-size:11px; font-weight:800; padding:4px 12px; border-radius:20px; }
+  .price-card h4 { font-size:15px; font-weight:700; margin-bottom:4px; }
+  .price-card .amount { font-size:32px; font-weight:900; margin:10px 0 4px; }
+  .price-card .amount span { font-size:13px; color:var(--muted); font-weight:600; }
+  .price-card ul { list-style:none; margin:18px 0 22px; }
+  .price-card li { font-size:13px; color:#c4cade; margin-bottom:9px; padding-left:20px; position:relative; }
+  .price-card li::before { content:'✓'; position:absolute; left:0; color:var(--accent); font-weight:800; }
+
+  .faq-item { border-bottom:1px solid var(--border); padding:18px 0; cursor:pointer; }
+  .faq-item:last-child { border-bottom:none; }
+  .faq-q { display:flex; justify-content:space-between; align-items:center; font-size:15px; font-weight:600; }
+  .faq-q .chev { color:var(--muted); transition:transform .15s ease; font-size:13px; }
+  .faq-item.open .chev { transform:rotate(180deg); color:var(--accent); }
+  .faq-a { font-size:13.5px; color:var(--muted); margin-top:10px; max-height:0; overflow:hidden; transition:max-height .2s ease; }
+  .faq-item.open .faq-a { max-height:240px; }
+  .faq-wrap { max-width:680px; margin:0 auto; }
+
+  footer { border-top:1px solid var(--border); padding:36px 0; text-align:center; font-size:12.5px; color:var(--muted); }
+  footer .flinks { display:flex; gap:22px; justify-content:center; margin-bottom:14px; flex-wrap:wrap; }
+
+  .chat-fab { position:fixed; bottom:24px; right:24px; width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; cursor:pointer; box-shadow:0 8px 28px rgba(0,194,168,0.3); font-size:22px; z-index:90; display:flex; align-items:center; justify-content:center; }
+  .chat-panel { position:fixed; bottom:92px; right:24px; width:340px; max-width:calc(100vw - 48px); background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:0 18px 50px rgba(0,0,0,0.4); display:none; flex-direction:column; max-height:460px; z-index:90; overflow:hidden; }
+  .chat-panel.show { display:flex; }
+  .chat-head { padding:14px 18px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .chat-head strong { font-size:14px; }
+  .chat-head span { font-size:11px; color:var(--accent); }
+  .chat-head button { background:none; border:none; color:var(--muted); cursor:pointer; font-size:16px; }
+  .chat-body { padding:14px 18px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:10px; }
+  .msg { font-size:13px; padding:10px 13px; border-radius:11px; max-width:88%; line-height:1.5; }
+  .msg.bot { background:#11141b; border:1px solid var(--border); align-self:flex-start; color:#c4cade; }
+  .msg.user { background:rgba(0,194,168,0.14); color:var(--text); align-self:flex-end; }
+  .chat-suggestions { padding:0 18px 14px; display:flex; flex-wrap:wrap; gap:6px; }
+  .chip-btn { font-size:11.5px; background:#11141b; border:1px solid var(--border); color:var(--muted); border-radius:20px; padding:6px 12px; cursor:pointer; }
+  .chip-btn:hover { color:var(--accent); border-color:var(--accent); }
+  .chat-input-row { padding:12px; border-top:1px solid var(--border); display:flex; gap:8px; }
+  .chat-input-row input { flex:1; background:#11141b; border:1px solid var(--border); border-radius:9px; padding:10px 12px; color:var(--text); font-size:13px; outline:none; }
+  .chat-input-row button { background:var(--accent); border:none; color:#06120f; font-weight:800; border-radius:9px; padding:0 14px; cursor:pointer; font-size:13px; }
+
+  @media (max-width: 760px) {
+    h1 { font-size:30px; }
+    .steps, .pricing-grid, .qgrid { grid-template-columns:1fr; }
+    .nav-links { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><div class="logo-icon">F</div>FlowDesk <span>Proposal AI</span></div>
+    <div class="nav-links">
+      <a href="#tool">Try it free</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#tool" class="btn btn-primary">Build my proposal →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="pill">📑 Built for freelancers & consultants · No signup to try</div>
+    <h1>Answer six questions. Get a <em>client-ready proposal</em> in minutes.</h1>
+    <p class="sub">Type a few plain-English answers about the gig. The AI writes a polished proposal — your understanding of the client's needs, your approach, why you're the right fit, pricing & terms, and next steps — plus a deliverables & timeline table, formatted and ready to download as a PDF.</p>
+    <div class="hero-ctas">
+      <a href="#tool" class="btn btn-primary">Build my proposal free</a>
+      <a href="#how" class="btn btn-ghost">See how it works</a>
+    </div>
+    <div class="hero-note">No credit card · No account · One free proposal preview per day</div>
+  </div>
+</header>
+
+<section class="tool-section" id="tool">
+  <div class="wrap">
+    <div class="tool-card">
+      <h2>📝 Tell us about the gig</h2>
+      <div class="hint">Six short answers is all it takes — a sentence or two each is plenty. The AI fills in the structure, the framing, and the polish.</div>
+
+      <div class="qfield">
+        <label>1. What type of work or service are you proposing?</label>
+        <textarea id="q1" rows="2" maxlength="400" placeholder="e.g. Redesigning a small bakery's website and setting up online ordering."></textarea>
+      </div>
+      <div class="qfield">
+        <label>2. Who's the client, and what do they need?</label>
+        <textarea id="q2" rows="2" maxlength="300" placeholder="e.g. A local bakery owner whose current site looks outdated and has no way to take orders online."></textarea>
+      </div>
+      <div class="qfield">
+        <label>3. What will you deliver? <span class="opt">(scope, in plain language)</span></label>
+        <textarea id="q3" rows="2" maxlength="300" placeholder="e.g. A new 5-page responsive website, an online ordering page, and one round of revisions."></textarea>
+      </div>
+      <div class="qgrid">
+        <div class="qfield">
+          <label>4. What's your rate or pricing structure?</label>
+          <input type="text" id="q4" maxlength="120" placeholder="e.g. Flat project fee of $1,800, half upfront and half on delivery">
+        </div>
+        <div class="qfield">
+          <label>5. What's your timeline for this project?</label>
+          <input type="text" id="q5" maxlength="120" placeholder="e.g. 3 weeks from kickoff to launch">
+        </div>
+      </div>
+      <div class="qfield">
+        <label>6. What makes you the right person for this? <span class="opt">(experience, style, differentiators)</span></label>
+        <textarea id="q6" rows="2" maxlength="300" placeholder="e.g. 4 years building sites for local food businesses, with a portfolio of similar projects."></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="generate-btn">✨ Generate my proposal</button>
+      <div class="quota" id="quota-line"><span class="dot"></span> <span id="quota-text">Loading your free quota…</span></div>
+
+      <div class="loading" id="loading-row"><div class="spinner"></div> Drafting your proposal and building your deliverables timeline…</div>
+
+      <div class="result" id="result-box">
+        <div class="result-block">
+          <div class="lbl">Your Client Proposal</div>
+          <div id="out-plan"></div>
+        </div>
+        <div class="result-block">
+          <div class="lbl">Deliverables & Timeline</div>
+          <div class="forecast-wrap">
+            <table class="forecast" id="out-forecast"></table>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="download-pdf-btn">⬇ Download as PDF</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-label">How it works</div>
+    <div class="section-title">From gig brief to client-ready pitch in 3 steps</div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h4>Answer six questions</h4><p>Plain language, a sentence or two each. No staring at a blank document, no wondering how to frame your pitch.</p></div>
+      <div class="step"><div class="num">2</div><h4>AI writes your proposal + timeline</h4><p>In under a minute you get a structured, persuasive proposal — your understanding of their needs, your approach, why you're the right fit, pricing & terms, next steps — plus a deliverables & timeline table.</p></div>
+      <div class="step"><div class="num">3</div><h4>Download, personalize, and send</h4><p>Export a clean PDF you can attach to an email, drop into a client portal, or read over once more before you hit send — confident it's polished and complete.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="section-label">Pricing</div>
+    <div class="section-title">Try it free. Download when you're ready to send.</div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h4>Free</h4>
+        <div class="amount">$0</div>
+        <ul>
+          <li>1 full proposal preview per day</li>
+          <li>On-screen proposal + timeline</li>
+          <li>No account required</li>
+          <li>Refine your answers and re-run anytime</li>
+        </ul>
+        <a href="#tool" class="btn btn-ghost btn-block">Build my proposal</a>
+      </div>
+      <div class="price-card featured">
+        <div class="badge">UNLOCK DOWNLOADS</div>
+        <h4>Pro</h4>
+        <div class="amount">$15 <span>/ month</span></div>
+        <ul>
+          <li>Unlimited proposal generations</li>
+          <li>Unlimited PDF downloads</li>
+          <li>Polished, send-ready formatting</li>
+          <li>Priority AI response speed</li>
+          <li>Cancel anytime, one click</li>
+        </ul>
+        <button class="btn btn-primary btn-block" id="pro-monthly-btn">Upgrade to Pro</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-label">FAQ</div>
+    <div class="section-title">Questions, answered</div>
+    <div class="faq-wrap" id="faq-list"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="#tool">Tool</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ / Docs</a>
+      <a href="mailto:flowdskai@gmail.com">Contact</a>
+    </div>
+    <div>FlowDesk Proposal & Pitch AI · part of the FlowDesk AI tool family · flowdskai@gmail.com</div>
+    <div style="margin-top:6px; opacity:.7;">© 2026 FlowDesk AI. Generated proposals are a starting point for your own judgment and review — not legal or contractual advice. Always review terms before sending to a client.</div>
+  </div>
+</footer>
+
+<button class="chat-fab" id="chat-fab" aria-label="Open support chat">💬</button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-head">
+    <div><strong>FlowDesk Support</strong><br><span>● AI assistant — replies instantly</span></div>
+    <button id="chat-close">✕</button>
+  </div>
+  <div class="chat-body" id="chat-body">
+    <div class="msg bot">Hi! I'm the FlowDesk AI assistant. Ask me about how the proposal generator works, pricing, downloads, refunds, or your data — I can help right here, no waiting on email.</div>
+  </div>
+  <div class="chat-suggestions" id="chat-suggestions"></div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-input" placeholder="Type your question…">
+    <button id="chat-send">Send</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="paywall-modal">
+  <div class="modal">
+    <h3>You've used today's free preview</h3>
+    <p>You get one full proposal + timeline preview every day, free, with no account. Upgrade to Pro for unlimited generations, unlimited PDF downloads, and send-ready formatting — or come back tomorrow for another free preview.</p>
+    <div class="price">$15<span> / month, cancel anytime</span></div>
+    <button class="btn btn-primary btn-block" id="modal-upgrade-btn" style="margin-top:18px;">Upgrade to Pro — $15/mo</button>
+    <button class="btn btn-ghost btn-block" style="margin-top:10px;" id="modal-wait-btn">I'll wait for tomorrow's free preview</button>
+    <div class="modal-close" id="modal-close">Close</div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* =========================================================================
+   FlowDesk Proposal & Pitch AI — front-end logic
+   - Free tier: 1 full proposal preview/day, tracked client-side (resets at local midnight)
+   - PDF download is the Pro-gated action (pay-to-download model)
+   - Calls /api/generate (serverless function) which talks to the LLM.
+   - If the API isn't deployed yet (or errors), falls back to a local
+     template-based generator so the demo always works end-to-end.
+   ========================================================================= */
+
+const FREE_DAILY_LIMIT = 1;
+const QUOTA_KEY = 'fd_proposal_quota_v1';
+const PRO_KEY = 'fd_proposal_pro_v1'; // set to '1' locally once a Pro purchase is detected/confirmed (manual for now)
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+}
+function getQuota() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(QUOTA_KEY) || 'null');
+    if (!raw || raw.day !== todayStr()) return { day: todayStr(), used: 0 };
+    return raw;
+  } catch(e) { return { day: todayStr(), used: 0 }; }
+}
+function setQuota(q) { localStorage.setItem(QUOTA_KEY, JSON.stringify(q)); }
+function isPro() { return localStorage.getItem(PRO_KEY) === '1'; }
+function refreshQuotaUI() {
+  const q = getQuota();
+  const remaining = Math.max(0, FREE_DAILY_LIMIT - q.used);
+  const line = document.getElementById('quota-line');
+  const text = document.getElementById('quota-text');
+  if (isPro()) {
+    text.textContent = 'Pro plan active — unlimited generations and downloads';
+  } else {
+    text.textContent = remaining > 0
+      ? `${remaining} of ${FREE_DAILY_LIMIT} free proposal preview left today`
+      : `Daily free preview used — resets at midnight, or upgrade to Pro for unlimited`;
+  }
+  line.classList.toggle('low', !isPro() && remaining === 0);
+}
+refreshQuotaUI();
+
+/* ---------- Local fallback generator (zero backend / zero cost) ---------- */
+function localGenerate(answers) {
+  const [work, client, scope, rate, timeline, edge] = answers;
+  const workShort = (work || 'this project').replace(/\.$/, '');
+  const sections = [
+    { h: 'Introduction', t: `Thank you for the opportunity to share how I'd approach ${workShort.toLowerCase()}. Below is an outline of how I understand the project, how I'd tackle it, and what working together would look like.` },
+    { h: 'Understanding Your Needs', t: `${client || 'Based on what you\'ve shared'}, the core need is clear — a focused, well-executed solution delivered without friction or guesswork on your end.` },
+    { h: 'Proposed Approach', t: `${scope || 'I\'d start with a short discovery conversation, then move through a clear, milestone-based process so you always know what\'s happening and when.'}` },
+    { h: 'Why Work With Me', t: `${edge || 'I bring hands-on experience with similar projects, clear communication throughout, and a focus on getting things right the first time.'}` },
+    { h: 'Investment & Terms', t: `${rate || 'Pricing is structured to be transparent and fair, with payment milestones tied to clear project checkpoints.'} All terms are flexible to discuss and finalize together before we begin.` },
+    { h: 'Next Steps', t: `If this approach sounds right to you, the next step is a quick call to confirm details and timing — from there, ${timeline ? 'we can be underway on the schedule of ' + timeline.toLowerCase() : 'I can get started right away'}.` }
+  ];
+  const stepCount = 5;
+  const items = ['Kickoff & discovery', 'Initial draft / first milestone', 'Review & feedback round', 'Refinement & build-out', 'Final delivery & handoff'];
+  const deliverables = items.slice(0, stepCount).map((item, i) => ({
+    item,
+    timeline: `Week ${i + 1}`
+  }));
+  return { sections, deliverables };
+}
+
+/* ---------- API call with graceful fallback ---------- */
+async function generateProposal(answers) {
+  try {
+    const res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ answers })
+    });
+    if (!res.ok) throw new Error('api-not-available');
+    const data = await res.json();
+    if (!data || !Array.isArray(data.sections) || !Array.isArray(data.deliverables)) throw new Error('bad-shape');
+    return { sections: data.sections, deliverables: data.deliverables };
+  } catch (e) {
+    return localGenerate(answers);
+  }
+}
+
+const genBtn = document.getElementById('generate-btn');
+const loadingRow = document.getElementById('loading-row');
+const resultBox = document.getElementById('result-box');
+const paywallModal = document.getElementById('paywall-modal');
+
+let lastResult = null;
+let lastAnswers = null;
+
+function renderResult(result) {
+  const planEl = document.getElementById('out-plan');
+  planEl.innerHTML = result.sections.map(s =>
+    `<div class="plan-section"><h4>${s.h}</h4><p>${s.t}</p></div>`
+  ).join('');
+
+  const tbl = document.getElementById('out-forecast');
+  let html = '<thead><tr><th>Deliverable</th><th>Timeline</th></tr></thead><tbody>';
+  result.deliverables.forEach(r => {
+    html += `<tr><td>${r.item}</td><td>${r.timeline}</td></tr>`;
+  });
+  html += '</tbody>';
+  tbl.innerHTML = html;
+}
+
+async function runGeneration() {
+  const fields = ['q1','q2','q3','q4','q5','q6'];
+  const answers = fields.map(id => document.getElementById(id).value.trim());
+  if (!answers[0]) { document.getElementById('q1').focus(); return; }
+
+  if (!isPro()) {
+    const q = getQuota();
+    if (q.used >= FREE_DAILY_LIMIT) {
+      paywallModal.classList.add('show');
+      return;
+    }
+  }
+
+  genBtn.disabled = true;
+  loadingRow.classList.add('show');
+  resultBox.classList.remove('show');
+
+  const result = await generateProposal(answers);
+  lastResult = result;
+  lastAnswers = answers;
+
+  loadingRow.classList.remove('show');
+  genBtn.disabled = false;
+
+  renderResult(result);
+  resultBox.classList.add('show');
+  resultBox.scrollIntoView({ behavior:'smooth', block:'center' });
+
+  if (!isPro()) {
+    const q = getQuota();
+    q.used += 1;
+    setQuota(q);
+  }
+  refreshQuotaUI();
+}
+genBtn.addEventListener('click', runGeneration);
+
+/* ---------- PDF download (Pro-gated) ---------- */
+document.getElementById('download-pdf-btn').addEventListener('click', () => {
+  if (!isPro()) {
+    paywallModal.classList.add('show');
+    return;
+  }
+  if (!lastResult) return;
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+    const margin = 56;
+    let y = margin;
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const maxWidth = pageWidth - margin * 2;
+
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(18);
+    doc.text('Project Proposal — Generated by FlowDesk Proposal AI', margin, y);
+    y += 28;
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(110);
+    doc.text('flowdskai.com · flowdskai@gmail.com · Generated ' + new Date().toLocaleDateString(), margin, y);
+    doc.setTextColor(20);
+    y += 26;
+
+    lastResult.sections.forEach(s => {
+      if (y > 700) { doc.addPage(); y = margin; }
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(13);
+      doc.text(s.h, margin, y);
+      y += 16;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5);
+      const lines = doc.splitTextToSize(s.t, maxWidth);
+      doc.text(lines, margin, y);
+      y += lines.length * 14 + 14;
+    });
+
+    doc.addPage();
+    y = margin;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
+    doc.text('Deliverables & Timeline', margin, y);
+    y += 26;
+    doc.setFontSize(10);
+    const colX = [margin, margin + 280];
+    doc.setFont('helvetica', 'bold');
+    doc.text('Deliverable', colX[0], y); doc.text('Timeline', colX[1], y);
+    y += 8;
+    doc.setDrawColor(200); doc.line(margin, y, margin + 470, y);
+    y += 16;
+    doc.setFont('helvetica', 'normal');
+    lastResult.deliverables.forEach(r => {
+      if (y > 740) { doc.addPage(); y = margin; }
+      doc.text(String(r.item), colX[0], y);
+      doc.text(String(r.timeline), colX[1], y);
+      y += 16;
+    });
+
+    doc.setFont('helvetica', 'italic'); doc.setFontSize(8.5); doc.setTextColor(140);
+    doc.text('Generated as a starting draft for your own review and judgment — not legal or contractual advice. Always review terms carefully before sending to a client.', margin, 760, { maxWidth: 470 });
+
+    doc.save('proposal-flowdesk-ai.pdf');
+  } catch (e) {
+    alert('PDF generation hit a snag in this browser. Try again, or use your browser\'s "Print → Save as PDF" on this page as a fallback.');
+  }
+});
+
+/* Paywall modal controls */
+document.getElementById('modal-close').addEventListener('click', () => paywallModal.classList.remove('show'));
+document.getElementById('modal-wait-btn').addEventListener('click', () => paywallModal.classList.remove('show'));
+const LEMONSQUEEZY_CHECKOUT_URL = 'https://flowdesk1.lemonsqueezy.com/checkout/buy/de11d3e0-f291-4a75-b4e4-227bdc268ee8';
+function goToCheckout(plan) {
+  window.open(LEMONSQUEEZY_CHECKOUT_URL, '_blank', 'noopener');
+}
+document.getElementById('modal-upgrade-btn').addEventListener('click', () => goToCheckout('Pro — $15/mo'));
+document.getElementById('pro-monthly-btn').addEventListener('click', () => goToCheckout('Pro — $15/mo'));
+
+/* ---------- FAQ ---------- */
+const FAQS = [
+  { q: 'Is this really free to use?', a: 'Yes — you get one full proposal + timeline preview every day, on-screen, with no account, no email, and no credit card. The free preview resets every 24 hours.' },
+  { q: 'What exactly do I get from each generation?', a: 'A structured, persuasive client proposal covering your understanding of their needs, your approach, why you\'re the right fit, pricing & terms, and next steps — plus a deliverables & timeline table you can send straight to a client.' },
+  { q: 'Do I need to be a great writer to use this?', a: 'No. Just answer six plain-language questions about the gig — the AI handles the structure, the persuasive framing, and the polish for you.' },
+  { q: 'Why do I need to pay to download the PDF?', a: 'Generating and viewing your proposal is always free. Pro unlocks unlimited generations plus polished, send-ready PDF downloads you can attach to an email or drop into a client portal.' },
+  { q: 'What happens to what I type in?', a: 'Your answers are sent only to generate your proposal — they are not stored, sold, shared with anyone else, or used to train any model on your behalf.' },
+  { q: 'Can I cancel my Pro subscription anytime?', a: 'Yes — Pro is billed monthly with no contract. Cancel anytime from your billing portal and you\'ll keep access until the end of your current period.' },
+  { q: 'Do you offer refunds?', a: 'If Pro isn\'t a fit, contact us within 14 days of your first charge for a full refund — no forms, no hassle.' },
+  { q: 'Is this legal or contractual advice?', a: 'No. Generated proposals are a structured starting draft for your own review — always read through the terms, adjust the specifics, and use your own judgment (or a legal professional, for formal contracts) before sending anything to a client.' }
+];
+const faqList = document.getElementById('faq-list');
+FAQS.forEach((item) => {
+  const el = document.createElement('div');
+  el.className = 'faq-item';
+  el.innerHTML = `<div class="faq-q"><span>${item.q}</span><span class="chev">▾</span></div><div class="faq-a">${item.a}</div>`;
+  el.addEventListener('click', () => el.classList.toggle('open'));
+  faqList.appendChild(el);
+});
+
+/* ---------- AI support chat (rule-based, zero-cost, FAQ-seeded) ---------- */
+const SUPPORT_TOPICS = [
+  ...FAQS,
+  { q: 'How persuasive is the proposal really?', a: 'The AI is prompted specifically to write warm, confident, client-facing copy grounded in your own answers — a strong first draft you can personalize further before sending.' },
+  { q: 'Is my payment information safe?', a: 'All payments are processed by our payment provider\'s secure, PCI-compliant checkout — we never see or store your card details.' },
+  { q: 'I want to talk to a human.', a: 'This tool is run by a small, fully remote team and support is handled here in chat and by email at flowdskai@gmail.com — we read and respond to every message personally, just not by phone.' },
+  { q: 'Can I edit the proposal after I generate it?', a: 'The on-screen proposal and the downloaded PDF are meant as a strong first draft — copy the text into your own document to personalize it, or simply re-answer the six questions and regenerate with more detail.' }
+];
+function findBestAnswer(question) {
+  const q = question.toLowerCase();
+  let best = null, bestScore = 0;
+  SUPPORT_TOPICS.forEach(topic => {
+    const words = topic.q.toLowerCase().split(/\W+/).filter(w => w.length > 3);
+    let score = 0;
+    words.forEach(w => { if (q.includes(w)) score++; });
+    if (score > bestScore) { bestScore = score; best = topic; }
+  });
+  if (best && bestScore > 0) return best.a;
+  return "I don't have a canned answer for that one yet — the most reliable place to ask is flowdskai@gmail.com and a real person on the team will get back to you. In the meantime, try the suggestions below or check the FAQ section on this page.";
+}
+
+const chatFab = document.getElementById('chat-fab');
+const chatPanel = document.getElementById('chat-panel');
+const chatBody = document.getElementById('chat-body');
+const chatInput = document.getElementById('chat-input');
+const chatSuggestions = document.getElementById('chat-suggestions');
+
+function addMsg(text, who) {
+  const m = document.createElement('div');
+  m.className = 'msg ' + who;
+  m.textContent = text;
+  chatBody.appendChild(m);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+function renderSuggestions() {
+  chatSuggestions.innerHTML = '';
+  const picks = [SUPPORT_TOPICS[0], SUPPORT_TOPICS[3], SUPPORT_TOPICS[8], SUPPORT_TOPICS[10]];
+  picks.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'chip-btn';
+    b.textContent = p.q;
+    b.addEventListener('click', () => handleUserMessage(p.q));
+    chatSuggestions.appendChild(b);
+  });
+}
+function handleUserMessage(text) {
+  if (!text.trim()) return;
+  addMsg(text, 'user');
+  chatInput.value = '';
+  setTimeout(() => addMsg(findBestAnswer(text), 'bot'), 380);
+}
+chatFab.addEventListener('click', () => { chatPanel.classList.toggle('show'); if (chatPanel.classList.contains('show')) renderSuggestions(); });
+document.getElementById('chat-close').addEventListener('click', () => chatPanel.classList.remove('show'));
+document.getElementById('chat-send').addEventListener('click', () => handleUserMessage(chatInput.value));
+chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleUserMessage(chatInput.value); });
+</script>
+</body>
+</html>
